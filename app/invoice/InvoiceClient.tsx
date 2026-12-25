@@ -300,7 +300,7 @@ export default function InvoiceClient() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={TST_LOGO_SRC} alt="" width={26} height={26} style={{ flexShrink: 0 }} />
           <div style={{ fontSize: 11, color: 'var(--tst-text-muted)', lineHeight: 1.6, textAlign: 'left' }}>
-            &copy; {new Date().getFullYear()} Kamertonix Ltd. Tax Sole Trader&reg; is a registered trade mark of Kamertonix Ltd.
+            Created with Tax Sole Trader&reg;.
             <br />
             Built for UK Sole Traders. VAT | CIS | Self Assessment.
           </div>
