@@ -300,9 +300,9 @@ export default function InvoiceClient() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={TST_LOGO_SRC} alt="" width={26} height={26} style={{ flexShrink: 0 }} />
           <div style={{ fontSize: 11, color: 'var(--tst-text-muted)', lineHeight: 1.6, textAlign: 'left' }}>
-            Created with Tax Sole Trader&reg;.
+            &copy; {new Date().getFullYear()} Tax Sole Trader&reg;. Built for UK Sole Traders. VAT | CIS | Self Assessment.
             <br />
-            Built for UK Sole Traders. VAT | CIS | Self Assessment.
+            Proprietary document template. Generated locally by Tax Sole Trader.
           </div>
         </div>
       </div>
