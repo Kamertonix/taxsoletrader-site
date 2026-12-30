@@ -313,7 +313,7 @@ export const disclaimer: LegalSection[] = [
     "lines": [
       "Income, expenses, profit, VAT, RCT, mileage and income tax estimates are calculated from the data, tax year, settings, classifications and records available inside the app at the time the report is generated.",
       "Figures may be wrong if transactions are missing, imported incorrectly, duplicated, assigned to the wrong tax year, marked personal instead of business, linked to the wrong invoice, missing a receipt, using the wrong VAT/RCT setting or using the wrong vehicle method.",
-      "The income tax estimate does not cover everything: for example rental and investment income, a loss set against other income in the same year, accelerated allowances, taxis and a first trading year shorter than 12 months are not worked out by the app. Capital allowances, losses brought forward and pension relief use only the figures you enter.",
+      "The income tax estimate does not cover everything: for example rental and investment income, a loss set against other income in the same year, accelerated allowances, taxis, stock and unfinished work at the end of the year, bad debts and a first trading year shorter than 12 months are not worked out by the app. Capital allowances, losses brought forward and pension relief use only the figures you enter.",
       "Profit or loss shown in the app is a working figure. The return itself may need adjustments and other information that the app does not hold."
     ]
   },
