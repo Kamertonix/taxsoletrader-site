@@ -62,6 +62,7 @@ const sections: Section[] = [
           ["Receipts, documents, exports", "Permanently deleted"],
           ["Cloud account & login credentials", "Permanently deleted"],
           ["Connections to HMRC or a bank (if any)", "Disconnected and revoked"],
+          ["Free trial record", "Kept as codes, without your name, email address or records (see below)"],
         ],
       },
       {
@@ -79,7 +80,15 @@ const sections: Section[] = [
       },
       {
         type: "p",
-        text: "Beyond that, we do not retain any personal data after a verified deletion request, except where we are legally required to (for example, a financial transaction record HMRC or a regulator has a legal right to request from us directly).",
+        text: "If you started a free trial, we keep codes (hashes) made from your email address and from a random identifier made by the app, so that a second trial is not given. They do not show your name, email address or records. You can object by writing to support@taxsoletrader.com.",
+      },
+      {
+        type: "p",
+        text: "If a subscription payment was refunded or cancelled by Google Play or the App Store, we keep that purchase's store reference, so that it cannot be used again. Your name and email address are not stored with it.",
+      },
+      {
+        type: "p",
+        text: "Apart from these, we keep personal data after a verified deletion request only where the law requires it (for example, a record that HMRC or a regulator has a legal right to request from us directly).",
       },
     ],
   },

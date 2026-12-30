@@ -110,6 +110,7 @@ const sections: Section[] = [
           "Generate the invoices, reports and exports you request",
           "Let you back up your records and, if you choose, use the app across more than one device",
           "Provide customer support when you contact us",
+          "Give a free trial only once per person and per phone",
           "Maintain the security and reliability of the app",
           "Meet our own legal obligations, such as responding to a valid request from a regulator or law enforcement body",
         ],
@@ -291,6 +292,7 @@ const sections: Section[] = [
           "Consent — for optional features you actively choose to turn on, such as cloud sync, bank connection, the AI statement reader, sharing with your accountant, or Google Sign-In; you can withdraw this consent at any time by disabling the feature",
           "Legal obligation — the fraud prevention information HMRC requires with every Making Tax Digital request, and where we must retain or disclose information to comply with UK law (e.g. a lawful request from HMRC or a court)",
           "Legitimate interests — for keeping the app secure and reliable (including crash diagnostics), in a way that does not override your own privacy rights",
+          "Legitimate interests — for preventing abuse of free trials, using codes (hashes) made from your email address and from a random identifier made by the app, and for making sure a refunded store purchase is not used again",
         ],
       },
     ],
@@ -317,6 +319,8 @@ const sections: Section[] = [
           "HMRC connection: until you disconnect or delete your account; HMRC's own permission lasts up to 18 months",
           "Bank connection: until you disconnect, your consent with the bank expires, or you delete your account",
           "Crash reports: kept by Sentry for a limited period, then deleted automatically",
+          "Free trial codes: if you started a free trial, the codes stay after you delete your account, without your name, email address or records, so that a second trial is not given. You can object by writing to support@taxsoletrader.com",
+          "Refunded store purchases: the store's purchase reference stays after you delete your account, without your name or email address, so that it cannot be used again",
         ],
       },
     ],
@@ -332,7 +336,7 @@ const sections: Section[] = [
           "Correct inaccurate or incomplete information (most fields in the app can simply be edited directly)",
           "Export your data in a portable format",
           "Request deletion of your information, subject to any legal retention obligations described in section 14",
-          "Object to or restrict certain processing, in particular anything based on consent (see section 13) — you can withdraw consent at any time",
+          "Object to or restrict certain processing, in particular anything based on consent or legitimate interests (see section 13) — you can withdraw consent at any time",
           "Complain to the Information Commissioner's Office (ICO) if you believe we have not handled your information properly — see ico.org.uk",
         ],
       },
@@ -489,7 +493,7 @@ export default function PrivacyPage() {
           <div className="text-xs font-black uppercase tracking-[0.32em] text-blue-300">Legal</div>
           <h1 className="mt-4 text-4xl font-black tracking-[-1px] md:text-6xl">Privacy Policy</h1>
           <p className="mt-5 leading-8 text-slate-300">
-            Last updated: 30 September 2026. Applies to the Tax Sole Trader mobile application for Android and iOS.
+            Last updated: 30 December 2026. Applies to the Tax Sole Trader mobile application for Android and iOS.
           </p>
           <div className="mt-10 grid gap-8 text-slate-300">
             {sections.map((section) => (
