@@ -1,18 +1,22 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { navItems, supportEmail } from './data';
+import { CountryMenu } from './CountryMenu';
 
 export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#030711]/75 backdrop-blur-2xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-5 lg:px-8">
         <Link href="/" className="flex items-center gap-3">
-          <Image src="/logo-header.png" alt="Tax Sole Trader" width={260} height={65} priority className="h-auto w-[210px] md:w-[260px]" />
+          <Image src="/logo-header.png" alt="Tax Sole Trader" width={260} height={65} priority className="h-auto w-[132px] sm:w-[210px] md:w-[260px]" />
         </Link>
         <nav className="hidden items-center gap-8 text-sm font-semibold text-slate-300 md:flex">
           {navItems.map(([label, href]) => <Link key={href} href={href} className="transition hover:text-white">{label}</Link>)}
         </nav>
-        <Link href="/app" className="tst-press rounded-2xl bg-gradient-to-r from-[#5BA3FF] to-[#2F80FF] px-5 py-3 text-sm font-black shadow-[0_0_35px_rgba(47,128,255,.35)] transition hover:brightness-110">Start Free Trial</Link>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <CountryMenu current="uk" />
+          <Link href="/app" className="tst-press whitespace-nowrap rounded-2xl bg-gradient-to-r from-[#5BA3FF] to-[#2F80FF] px-3 py-3 text-xs font-black shadow-[0_0_35px_rgba(47,128,255,.35)] transition hover:brightness-110 sm:px-5 sm:text-sm">Start Free Trial</Link>
+        </div>
       </div>
     </header>
   );

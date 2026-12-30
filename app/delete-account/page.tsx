@@ -177,7 +177,7 @@ export default function DeleteAccountPage() {
           </p>
           <div className="mt-10 grid gap-8 text-slate-300">
             {sections.map((section) => (
-              <section key={section.title}>
+              <section key={section.title} className="min-w-0">
                 <h2 className="text-2xl font-black text-white">{section.title}</h2>
                 {section.blocks.map((block, index) => renderBlock(block, index))}
               </section>

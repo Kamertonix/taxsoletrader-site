@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Shell, Section, Pill, Card, CTA } from '@/components/ui';
 import { coreFeatures, freePlan, trialPlan, paidTiers, faqs } from '@/components/data';
 import InteractiveHomePhone from '@/components/InteractiveHomePhone';
+import { CountryChooser } from '@/components/CountryChooser';
 
 const heroBullets = [
   'Bookkeeping',
@@ -70,8 +71,9 @@ const workflowCards = [
 
 export default function Home(){
   return <Shell>
+    <CountryChooser />
     <Section className="grid min-h-[850px] items-center gap-14 pt-10 lg:grid-cols-[.78fr_1.22fr] xl:max-w-[1540px]">
-      <div>
+      <div className="min-w-0">
         <Pill>Built for UK sole traders</Pill>
         <h1 className="mt-6 max-w-3xl text-5xl font-black leading-[.96] tracking-[-0.055em] md:text-7xl xl:text-[84px]">
           Accounting Made Simple.
@@ -110,7 +112,7 @@ export default function Home(){
         </div>
       </div>
 
-      <div className="relative">
+      <div className="relative min-w-0">
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(47,128,255,.16),rgba(29,78,216,.18)_45%,transparent_70%)] blur-2xl" />
         <div className="pointer-events-none absolute bottom-16 left-1/2 h-[4px] w-[78%] -translate-x-1/2 rounded-full bg-gradient-to-r from-transparent via-[#5BA3FF] to-[#2F80FF] shadow-[0_0_35px_rgba(47,128,255,.8)]" />
         <div className="mx-auto max-w-[560px] rounded-[2.8rem] border border-white/10 bg-white/[0.035] p-5 shadow-[0_40px_160px_rgba(0,0,0,.48)] backdrop-blur-xl">

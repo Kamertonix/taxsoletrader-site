@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { CountryMenu } from "./CountryMenu";
 
 const nav = [
   { href: "/features", label: "Features" },
@@ -17,7 +18,7 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#010309]/80 backdrop-blur-2xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 lg:px-8">
         <Link href="/" className="flex items-center">
           <Image
             src="/logo-header.png"
@@ -25,11 +26,11 @@ export default function SiteHeader() {
             width={420}
             height={104}
             priority
-            className="h-auto w-[230px] sm:w-[300px] lg:w-[360px]"
+            className="h-auto w-[170px] sm:w-[260px] lg:w-[330px]"
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 text-sm font-bold text-slate-300 md:flex">
+        <nav className="hidden items-center gap-6 text-sm font-bold text-slate-300 lg:flex">
           {nav.map((item) => (
             <Link key={item.href} href={item.href} className="transition hover:text-[#5BA3FF]">
               {item.label}
@@ -41,19 +42,23 @@ export default function SiteHeader() {
           >
             Get App
           </Link>
+          <CountryMenu current="uk" />
         </nav>
 
+        <div className="flex items-center gap-2 lg:hidden">
+        <CountryMenu current="uk" />
         <button
           onClick={() => setOpen(!open)}
-          className="grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-white/[0.05] text-xl md:hidden"
+          className="grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-white/[0.05] text-xl"
           aria-label="Open menu"
         >
           {open ? "×" : "☰"}
         </button>
+        </div>
       </div>
 
       {open && (
-        <div className="mx-5 mb-4 rounded-3xl border border-white/10 bg-[#071120] p-4 md:hidden">
+        <div className="mx-5 mb-4 rounded-3xl border border-white/10 bg-[#071120] p-4 lg:hidden">
           <div className="grid gap-3 text-sm font-bold text-slate-200">
             {nav.map((item) => (
               <Link

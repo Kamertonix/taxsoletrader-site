@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { Tile } from "@/content/types";
 
-const initialTiles: { id: string; icon: string; title: string; ring?: string }[] = [
+const initialTiles: Tile[] = [
   { id: "scan", icon: "📷", title: "Scan / Expenses" },
   { id: "mileage", icon: "🚗", title: "Mileage Tracker" },
   { id: "invoices", icon: "📄", title: "Invoices Overdue", ring: "#ff4d4f" },
@@ -19,8 +20,15 @@ const initialTiles: { id: string; icon: string; title: string; ring?: string }[]
   { id: "hmrcconnection", icon: "💻", title: "HMRC Connection" },
 ];
 
-export default function InteractiveHomePhone() {
-  const [tiles, setTiles] = useState(initialTiles);
+type Props = { startTiles?: Tile[]; greeting?: string; subtitle?: string; icon?: string };
+
+export default function InteractiveHomePhone({
+  startTiles = initialTiles,
+  greeting = "Good evening, John",
+  subtitle = "UK bookkeeping • VAT • CIS",
+  icon = "/app-icon.png",
+}: Props) {
+  const [tiles, setTiles] = useState(startTiles);
   const [dragId, setDragId] = useState<string | null>(null);
   const [pressed, setPressed] = useState<string | null>(null);
 
@@ -57,13 +65,13 @@ export default function InteractiveHomePhone() {
             </div>
 
             <div className="mt-5 flex items-center gap-3">
-              <img src="/app-icon.png" alt="" className="h-[66px] w-[66px] object-contain" />
+              <img src={icon} alt="" className="h-[66px] w-[66px] object-contain" />
               <div>
-                <p className="text-sm text-slate-400">Good evening, John</p>
+                <p className="text-sm text-slate-400">{greeting}</p>
                 <h3 className="text-[22px] font-black leading-tight">
                   Tax <span className="text-blue-400">Sole</span> Trader
                 </h3>
-                <p className="mt-1 text-xs text-slate-400">UK bookkeeping • VAT • CIS</p>
+                <p className="mt-1 text-xs text-slate-400">{subtitle}</p>
               </div>
             </div>
 

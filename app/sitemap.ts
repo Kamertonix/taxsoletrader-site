@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next';
+import { countries, pageHref } from '@/content/countries';
+import { countryPages } from '@/content/types';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://taxsoletrader.com';
@@ -21,6 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/cookies', priority: 0.3, changeFrequency: 'yearly' },
     { path: '/delete-account', priority: 0.3, changeFrequency: 'yearly' },
   ];
+
+  for (const country of countries.filter((c) => c.base && c.launched)) {
+    pages.push({ path: pageHref(country), priority: 0.9, changeFrequency: 'monthly' });
+    for (const page of countryPages) pages.push({ path: pageHref(country, page), priority: 0.6, changeFrequency: 'monthly' });
+  }
 
   return pages.map((page) => ({
     url: `${base}${page.path}`,
